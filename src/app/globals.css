@@ -24,3 +24,24 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.leaflet-tooltip.church-hq-label {
+  border: 2px solid #fbbf24;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #4c1d95, #7c3aed);
+  box-shadow: 0 8px 24px rgb(76 29 149 / 45%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip-top.church-hq-label::before {
+  border-top-color: #fbbf24;
+}
+
+.church-hq-marker {
+  filter: drop-shadow(0 6px 8px rgb(76 29 149 / 35%));
+}

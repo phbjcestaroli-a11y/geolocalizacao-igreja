@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Geolocalização de Membros — Igreja Araçagi, São Luís (MA)
 
-## Getting Started
+Web app que gera membros fictícios de uma igreja espalhados pelos bairros de
+São Luís - MA, mostra todos eles em um mapa e busca notícias reais de cada
+bairro para ajudar a identificar onde a igreja pode focar ações sociais e
+pastorais.
 
-First, run the development server:
+## Stack
+
+- **Next.js (App Router) + TypeScript** — frontend e API routes no mesmo projeto
+- **Prisma + SQLite** — persistência dos membros gerados (`dev.db`)
+- **Leaflet + OpenStreetMap** (`react-leaflet` + `react-leaflet-cluster`) — mapa gratuito, sem chave de API
+- **Google Notícias (RSS)** — busca de notícias reais por bairro, via proxy no backend (`/api/news`)
+- **@faker-js/faker** — geração de nomes, telefones, ruas e e-mails fictícios (locale pt_BR)
+
+## Como rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Busca de igrejas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A busca é limitada a **500 m** do morador selecionado. Para que os resultados
+acompanhem o Google Maps (incluindo igrejas católicas, evangélicas e outras
+classificadas como igreja), copie `.env.example` para `.env` e preencha
+`GOOGLE_MAPS_API_KEY` com uma chave de servidor que tenha a **Places API (New)**
+ativada. Sem a chave, o sistema continua usando o OpenStreetMap como alternativa.
 
-## Learn More
+## Como funciona
 
-To learn more about Next.js, take a look at the following resources:
+- A sede da igreja fica fixada no bairro **Araçagi** (marcador vermelho no mapa).
+- O botão **"Gerar membros aleatórios"** cria N membros fictícios, cada um
+  associado a um dos ~30 bairros reais de São Luís (coordenadas obtidas via
+  geocoding do OpenStreetMap/Nominatim, ver `data/bairros.json`).
+- A barra lateral esquerda mostra o ranking de bairros por número de membros.
+- Clicar em um bairro leva o mapa até ele, destaca os membros daquele bairro
+  (marcador laranja) e carrega no painel direito as principais notícias
+  recentes sobre aquele bairro (Google Notícias), para ajudar a entender as
+  necessidades da região.
+- **"Limpar todos"** apaga todos os membros do banco.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Re-gerar a lista de bairros
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Os bairros e coordenadas ficam em `data/bairros.json`. Para regenerar (ou
+adicionar novos bairros à lista em `scripts/geocode-bairros.mjs`):
 
-## Deploy on Vercel
+```bash
+node scripts/geocode-bairros.mjs
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Banco de dados
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+SQLite local em `dev.db` na raiz do projeto (não versionado). Para resetar o schema:
+
+```bash
+npx prisma migrate reset
+```
