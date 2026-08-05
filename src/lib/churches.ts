@@ -4,8 +4,8 @@ import {
   CHURCH_NAME,
 } from "@/lib/bairros";
 
-// 500 m deixa a lista realmente local, adequada para a busca por morador.
-export const NEARBY_CHURCH_RADIUS_METERS = 500;
+// 1 km deixa a busca por igrejas próximas abrangente e precisa.
+export const NEARBY_CHURCH_RADIUS_METERS = 1000;
 export const NEARBY_CHURCH_RADIUS_KM =
   NEARBY_CHURCH_RADIUS_METERS / 1000;
 

@@ -183,6 +183,18 @@ export default function MemberPanel({ member, onChurchesLoaded }: Props) {
                 {member.bairro}
               </span>
               <span className="text-neutral-500">, São Luís – MA</span>
+              <div className="mt-1.5">
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    `${member.street}, ${member.number} - ${member.bairro}, São Luís - MA`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                >
+                  Ver no Google Maps ↗
+                </a>
+              </div>
             </InfoCard>
 
             <div className="grid grid-cols-2 gap-2">
