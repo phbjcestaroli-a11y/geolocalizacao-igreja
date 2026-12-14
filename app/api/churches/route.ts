@@ -219,7 +219,7 @@ export async function GET(request: NextRequest) {
   const lat = Number(request.nextUrl.searchParams.get("lat"));
   const lon = Number(request.nextUrl.searchParams.get("lng"));
 
-  if (!isValidCoordinate(lat, lon)) {
+  if (!request.nextUrl.searchParams.get("lat")?.trim() || !request.nextUrl.searchParams.get("lng")?.trim() || !isValidCoordinate(lat, lon)) {
     return Response.json(
       { error: "Coordenadas inválidas." },
       { status: 400 }
