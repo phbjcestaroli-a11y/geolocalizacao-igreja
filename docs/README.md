@@ -27,10 +27,10 @@ Abra [localhost:3000](http://localhost:3000). Para habilitar o Google Places, co
 | `back/lib/` | Dados de demonstração, consultas, tipos e funções geográficas compartilhadas |
 | `back/prisma/` | Esquema e migrações SQLite |
 | `app/` | Páginas e rotas HTTP do Next.js App Router |
-| `data/` | Coordenadas locais dos bairros |
+| `back/data/` | Coordenadas locais dos bairros |
 
 A rota `GET /api/members` lê uma lista fixa de demonstração em `back/lib/seedMembers.ts`. A rota de exclusão atua sobre o SQLite e não altera essa lista. A consulta de notícias por bairro está disponível em `/api/news`.
 
 ## Desenvolvimento
 
-Use `npm run lint` para análise estática e `npm run build` para gerar a versão de produção. Para atualizar as coordenadas em `data/bairros.json`, revise a lista em `scripts/geocode-bairros.mjs` e execute `node scripts/geocode-bairros.mjs`.
+Use `npm run lint` para análise estática e `npm run build` para gerar a versão de produção. Para atualizar as coordenadas em `back/data/bairros.json`, revise a lista em `back/scripts/geocode-bairros.mjs` e execute `node back/scripts/geocode-bairros.mjs`.

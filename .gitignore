@@ -50,3 +50,11 @@ next-env.d.ts
 *.db-journal
 /back/prisma/*.db
 /back/prisma/*.db-journal
+
+# Arquivos locais e credenciais
+*.pem
+*.p12
+*.key
+*.log
+.env.*
+!.env.example

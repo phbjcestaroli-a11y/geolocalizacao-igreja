@@ -44,7 +44,7 @@ const BAIRROS = [
 ];
 
 const VIEWBOX = "-44.42,-2.34,-44.15,-2.65"; // aprox. Ilha de São Luís (lon1,lat1,lon2,lat2)
-const USER_AGENT = "church-geo-app/1.0 (contato: phbjcestaroli@gmail.com)";
+const USER_AGENT = process.env.GEOCODER_USER_AGENT || "church-geo-app/1.0 (+https://github.com/phbjcestaroli-a11y/geolocalizacao-igreja)";
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));

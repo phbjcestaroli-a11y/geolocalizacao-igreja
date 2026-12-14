@@ -1,4 +1,4 @@
-import bairrosData from "../../data/bairros.json";
+import bairrosData from "../data/bairros.json";
 
 export type Bairro = {
   name: string;
