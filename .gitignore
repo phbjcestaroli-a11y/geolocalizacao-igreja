@@ -43,10 +43,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/src/generated/prisma
+/back/generated/prisma
 
 # database
 *.db
 *.db-journal
-/prisma/*.db
-/prisma/*.db-journal
+/back/prisma/*.db
+/back/prisma/*.db-journal
