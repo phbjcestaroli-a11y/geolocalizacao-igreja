@@ -19,7 +19,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/components/*": ["./front/components/*"],
+      "@/lib/*": ["./back/lib/*"],
+      "@/generated/*": ["./back/generated/*"]
     }
   },
   "include": [
